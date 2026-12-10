@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">نايل لايف</string>
+    <string name="nav_home">القنوات</string>
+    <string name="nav_favorites">المفضلة</string>
+    <string name="nav_private">الخاصة</string>
+    <string name="nav_manage">الإدارة</string>
+    <string name="live_badge">مباشر</string>
+    <string name="quality_auto">تلقائي (ABR)</string>
+    <string name="search_hint">ابحث باسم القناة أو التردد...</string>
+</resources>

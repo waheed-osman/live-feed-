@@ -1,0 +1,6 @@
+{
+  "name": "نايل لايف",
+  "description": "تطبيق أندرويد لمشاهدة قنوات النايل سات بالبث الحي بجودات متعددة مع إدارة القنوات المفضلة والخاصة",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
