@@ -284,7 +284,7 @@ private fun HeroBroadcastBanner(
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "$totalChannels قناة متاحة • الجودة: $defaultQualityLabel",
+                            text = "$totalChannels قناة مفتوحة • خدمة مجانية • $defaultQualityLabel",
                             style = MaterialTheme.typography.bodySmall,
                             color = Color(0xFFCBD5E1)
                         )

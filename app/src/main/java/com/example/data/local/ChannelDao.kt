@@ -36,6 +36,9 @@ interface ChannelDao {
     @Query("SELECT COUNT(*) FROM channels")
     suspend fun getChannelCount(): Int
 
+    @Query("SELECT streamUrl FROM channels")
+    suspend fun getExistingStreamUrls(): List<String>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertChannel(channel: ChannelEntity): Long
 

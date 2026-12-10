@@ -80,7 +80,7 @@ fun ManageChannelsScreen(
                     style = MaterialTheme.typography.headlineSmall
                 )
                 Text(
-                    text = "أضف قنوات، استورد قوائم M3U، وحدد جودة البث الافتراضية.",
+                    text = "خدمة مجانية 100% بدون اشتراكات أو حسابات • أضف قنواتك أو استورد قوائم M3U.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

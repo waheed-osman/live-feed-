@@ -315,6 +315,20 @@ fun ImportM3uDialog(
                 )
 
                 OutlinedButton(
+                    onClick = {
+                        onImportUrl(com.example.data.repository.ChannelRepository.FREE_ARABIC_FTA_M3U_URL, isPrivate)
+                        onDismiss()
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("import_free_arabic_fta_button")
+                ) {
+                    Icon(Icons.Filled.Link, contentDescription = null)
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text("جلب قنوات عربية مفتوحة مجاناً")
+                }
+
+                OutlinedButton(
                     onClick = { filePickerLauncher.launch(arrayOf("*/*")) },
                     modifier = Modifier.fillMaxWidth()
                 ) {

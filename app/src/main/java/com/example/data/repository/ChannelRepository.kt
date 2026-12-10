@@ -69,9 +69,11 @@ class ChannelRepository(
     suspend fun importM3uFromUrl(url: String, markAsPrivate: Boolean): Result<Int> {
         val fetchResult = m3uFetcher.fetchFromUrl(url)
         return fetchResult.mapCatching { raw ->
+            val existing = dao.getExistingStreamUrls().toSet()
             val parsed = M3uParser.parse(raw, markAsPrivate)
+                .filterNot { it.streamUrl in existing }
             if (parsed.isEmpty()) {
-                throw IllegalStateException("لم يتم العثور على روابط قنوات صالحة في القائمة")
+                throw IllegalStateException("جميع القنوات في القائمة موجودة بالفعل أو لا توجد روابط صالحة")
             }
             dao.insertChannels(parsed)
             parsed.size
@@ -80,12 +82,18 @@ class ChannelRepository(
 
     suspend fun importM3uFromText(rawText: String, markAsPrivate: Boolean): Result<Int> {
         return runCatching {
+            val existing = dao.getExistingStreamUrls().toSet()
             val parsed = M3uParser.parse(rawText, markAsPrivate)
+                .filterNot { it.streamUrl in existing }
             if (parsed.isEmpty()) {
-                throw IllegalStateException("لم يتم العثور على روابط بث صالحة (http/https)")
+                throw IllegalStateException("لم يتم العثور على قنوات جديدة أو روابط صالحة (http/https)")
             }
             dao.insertChannels(parsed)
             parsed.size
         }
+    }
+
+    companion object {
+        const val FREE_ARABIC_FTA_M3U_URL = "https://iptv-org.github.io/iptv/languages/ara.m3u"
     }
 }
